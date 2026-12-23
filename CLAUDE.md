@@ -14,6 +14,8 @@ Paula Albarracín de Sarmiento (hacia Rivadavia). Nada del lado del centro.
      casa publicada por otra inmobiliaria → `duplicado` hacia esa ficha. Si no, aceptar.
    - Si `zona_dudosa`: decidir por calle/barrio. Del lado del centro → rechazar.
      Barrios del lado oeste (entran): Del Bono, Bancario, Ausonia, Jardín Municipal, Tulum, Cooperarq.
+     Calles del lado oeste (entran): Hermógenes Ruiz, Pedro Echagüe, Juan Jufré, Meglioli y todo lo que queda entre
+     Paula A. de Sarmiento y Rivadavia. Sin pin pero con calle o barrio conocido del lado oeste → aceptar.
      Del lado del centro (no entran): Las Acacias, SMATA, Mutual Banco SJ, Perito Moreno, Matías Zavalla, Haití, Falucho.
    - Si el texto muestra 1 dormitorio o 1 baño, uso comercial, venta o temporario → rechazar.
    - Mirar también las hojas de `fotos_a_revisar` (fichas existentes con fotos nuevas); si no sirven → `sacar_fotos`.
@@ -27,7 +29,7 @@ Paula Albarracín de Sarmiento (hacia Rivadavia). Nada del lado del centro.
    - Revisar el título automático (`rec.tit`, formato "Casa en Bº Del Bono", "Depto en Palmares del Sol"): si quedó raro
      o genérico, corregirlo en `ajustes.ID.tit` con tipo + barrio o calle, sin adjetivos.
 4. Escribir `decisiones.json` (formato en `aplicar.py`) y correr `python3 aplicar.py`.
-5. `git add -A estado docs && git commit -m "Actualización AAAA-MM-DD" && git push origin main`.
+5. `git add -A estado docs && git commit -m "Actualización AAAA-MM-DD" && git push origin HEAD:main` (la sesión arranca con HEAD desacoplado).
 6. Resumen final corto en español: nuevas (título y precio), bajas, cambios de precio.
 
 ## Reglas
