@@ -5,7 +5,8 @@ Lee salida/candidatos.json y decisiones.json:
   "aceptar":   ["ID", ...],                      # entran como ficha nueva
   "duplicado": {"ID": "ID_FICHA_EXISTENTE"},     # misma casa: va a "También la publican"
   "rechazar":  {"ID": "motivo"},                  # no entra (fuera de zona, 1 baño, fotos ajenas, etc.)
-  "ajustes":   {"ID": {"campo": valor}},          # opcional: corrige campos (zona, loc, pet, warn...)
+  "ajustes":   {"ID": {"res": {...}, "campo": valor}},  # res es obligatorio para cada aceptado (ver CLAUDE.md);
+                                                       # también sirve para corregir zona, loc, pet, warn...
   "sacar_fotos": ["ID", ...]                      # opcional: fichas de fotos_a_revisar cuyas fotos no sirven
 }
 Los candidatos que no figuren en ninguna lista quedan para mañana.
@@ -23,6 +24,7 @@ hechos = {'aceptados': [], 'duplicados': [], 'rechazados': []}
 for pid in D.get('aceptar', []):
     rec = dict(C[pid]['rec']); fch = rec.pop('_fchact')
     rec.update(D.get('ajustes', {}).get(pid, {}))
+    if not rec.get('res'): print(f"AVISO: {pid} entra sin resumen (falta ajustes.{pid}.res)")
     for f in rec['fotos']: shutil.copy(os.path.join('salida', f), os.path.join('docs', f))
     data.append(rec); by[pid] = rec; vistos[pid] = fch
     hechos['aceptados'].append(f"{rec['title']} ({fmtp(rec)})")

@@ -15,6 +15,8 @@ Uso: python3 actualizar.py   (desde la carpeta del repo)
 """
 import base64, html, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, http.cookiejar
 from datetime import date
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from titulos import titulo
 
 BASE = 'https://www.compraensanjuan.com/'
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"}
@@ -200,7 +202,7 @@ def ficha(x, d):
     if re.match(r'^usr\d+', norm(anun)): anun = 'Particular (dueño directo)'
     lic = next((l for l in a_lines[1:4] if re.search(r'matr|cpcisj|corredor|martiller', norm(l))), '')
     amob = 'semi' if re.search(r'semi ?amoblad|semi ?amueblad', t) else ('si' if re.search(r'(?<!sin )(amoblad|amueblad)', t) and not re.search(r'sin amoblar|sin muebles|no amoblad', t) else 'no')
-    if dorm != dorm2 or bano != bano2: warn.append(f"La ficha dice {dorm or '?'} dorm. y {bano or '?'} baños; uso lo que dice el texto")
+    if dorm and bano and (dorm != dorm2 or bano != bano2): warn.append(f"La ficha del sitio dice {dorm} dorm. y {bano} baños; el texto del aviso dice otra cosa")
     if not (re.search(r'\b([2-9]|dos|tres|cuatro)\s*(\(\d\)\s*)?bano', t) or 'toilette' in t or 'suite' in t):
         warn.append(f"Los {bano2} baños salen de la ficha del sitio; el texto no lo confirma")
     req = re.search(r'(requisitos?[^\n]{0,220})', d['desc'], re.I)
@@ -214,6 +216,7 @@ def ficha(x, d):
                coch=num(f.get('Garages')), pool=pool, pet=pet, amob=amob, anun=anun, lic=lic, tel=phones(d['desc']) or phones(d['anun'] or ''),
                particular=particular, desc=d['desc'].strip(), req=req.group(1).strip() if req else '', pub=x['fchpub'][:10],
                act=x['fchact_original'][:10], visitas=int(x['visitas'] or 0), warn=warn, also=[], alta=HOY)
+    rec['tit'] = titulo(rec)
     return rec, None, dudosa
 
 def descargar_fotos(pid, fotos, dest):

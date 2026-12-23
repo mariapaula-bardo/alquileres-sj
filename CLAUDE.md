@@ -17,6 +17,15 @@ Paula Albarracín de Sarmiento (hacia Rivadavia). Nada del lado del centro.
      Del lado del centro (no entran): Las Acacias, SMATA, Mutual Banco SJ, Perito Moreno, Matías Zavalla, Haití, Falucho.
    - Si el texto muestra 1 dormitorio o 1 baño, uso comercial, venta o temporario → rechazar.
    - Mirar también las hojas de `fotos_a_revisar` (fichas existentes con fotos nuevas); si no sirven → `sacar_fotos`.
+   - Para cada aceptado, escribir el resumen normalizado en `ajustes.ID.res`, leyendo la descripción completa:
+     `{"amb": ..., "ext": ..., "eq": ..., "cond": ...}` (ambientes / exterior / equipamiento y confort / condiciones:
+     precio si está en el texto, ajuste, garantías, mascotas, barrio). Frases cortas separadas por comas, en castellano
+     rioplatense neutro, sin emojis ni mayúsculas sostenidas ni adjetivos de venta ("espectacular", "exclusiva").
+     Solo lo que dice el aviso; omitir la clave si no hay nada. Ejemplo:
+     `{"amb": "Living-comedor, cocina, 3 dormitorios (suite con vestidor), 2 baños", "ext": "Jardín, pileta, cochera para 2",
+       "eq": "Aires, alarma", "cond": "USD 2.000. 24 meses, ajuste cuatrimestral ICL, 2 garantes. Bº Ayres Village"}`
+   - Revisar el título automático (`rec.tit`, formato "Casa en Bº Del Bono", "Depto en Palmares del Sol"): si quedó raro
+     o genérico, corregirlo en `ajustes.ID.tit` con tipo + barrio o calle, sin adjetivos.
 4. Escribir `decisiones.json` (formato en `aplicar.py`) y correr `python3 aplicar.py`.
 5. `git add -A estado docs && git commit -m "Actualización AAAA-MM-DD" && git push origin main`.
 6. Resumen final corto en español: nuevas (título y precio), bajas, cambios de precio.

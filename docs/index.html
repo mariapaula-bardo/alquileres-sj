@@ -80,13 +80,17 @@ h2{font:500 15px/1.35 var(--sans);margin:0}
 .f.yes{background:light-dark(#e3eeee,#1e2a2b);color:var(--teal)}.f.pet{background:light-dark(#e8ecdf,#222820);color:var(--sage)}.f.no{background:light-dark(#f6e4df,#2d1f1c);color:var(--no)}
 .warn{font-size:12px;color:var(--warn);margin:0;padding-left:12px;position:relative}
 .warn::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:currentColor}
-details.desc{border-top:1px solid var(--line);margin-top:auto;padding-top:0}
-details.desc summary{cursor:pointer;font-size:13px;font-weight:500;padding:10px 0;list-style:none;display:flex;justify-content:space-between;color:var(--ink)}
+#list{align-items:start}
+.res{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.res dt{color:var(--soft);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.res dd{margin:0;color:var(--ink)}
+details.desc{margin-top:4px}
+details.desc summary{cursor:pointer;font-size:12px;font-weight:500;padding:8px 0;color:var(--mute);list-style:none;display:flex;justify-content:space-between}
 details.desc summary::-webkit-details-marker{display:none}
 details.desc summary::after{content:"+";color:var(--mute);font-weight:400;font-size:16px;line-height:1}
 details.desc[open] summary::after{content:"–"}
 details.desc p{white-space:pre-line;font-size:13px;color:var(--mute);margin:0 0 10px;max-height:300px;overflow:auto}
-.contact{border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.contact{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:13px}
 .contact .who{font-weight:500}
 .contact .m{color:var(--mute);font-size:12px}
 .tels{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
@@ -191,12 +195,13 @@ const card=h=>{
  <div class="tag"><span>${esc(h.tipo)}</span>${h.alta&&h.alta>=NEW?'<span class="nu">Nueva</span>':''}</div></div>
  <div class="body">
   <p class="loc">${esc(h.zona)}${addr?' · '+esc(addr):''}</p>
-  <h2>${esc(h.title)}</h2>
+  <h2>${esc(h.tit||h.title)}</h2>
   ${specs?`<p class="specs">${esc(specs)}</p>`:''}
   <div class="price">${fmt(h)}${h.price?' <span>/ mes</span>':''}${ars}</div>
   <div class="flags">${h.pool?'<span class="f yes">Pileta</span>':''}${pet}${am?`<span class="f">${am}</span>`:''}${h.coch?`<span class="f">${h.coch} cochera${h.coch>1?'s':''}</span>`:''}</div>
   ${h.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
-  <details class="desc"><summary>Descripción</summary><p>${esc(h.desc)}</p></details>
+  ${h.res?`<dl class="res">${[['amb','Ambientes'],['ext','Exterior'],['eq','Equipamiento'],['cond','Condiciones']].filter(([k])=>h.res[k]).map(([k,l])=>`<dt>${l}</dt><dd>${esc(h.res[k])}</dd>`).join('')}</dl>`:''}
+  ${h.desc?`<details class="desc"><summary>Texto original del aviso</summary><p>${esc(h.desc)}</p></details>`:''}
   <div class="contact"><div class="who">${esc(h.anun||'Anunciante sin nombre')}</div>
    ${h.lic?`<div class="m">${esc(h.lic)}</div>`:''}
    ${h.tel.length?`<div class="tels">${h.tel.map(t=>`<a href="${esc(tl(t))}">${esc(t)}</a>`).join('')}</div>`:'<div class="m">Teléfono en el aviso</div>'}
@@ -236,7 +241,7 @@ let NEW='9999';
 fetch('meta.json').then(r=>r.json()).then(m=>{const f=m.actualizado.split('-').reverse().join('/');document.querySelectorAll('.m-act').forEach(e=>e.textContent=f);document.querySelectorAll('.m-rev').forEach(e=>e.textContent=Number(m.revisados).toLocaleString('es-AR'))}).catch(()=>{});
 fetch('data.json').then(r=>r.json()).then(d=>{
  const ds=[...new Set(d.map(h=>h.alta).filter(Boolean))].sort();if(ds.length>1){const t=new Date(ds[ds.length-1]);t.setDate(t.getDate()-3);const n=t.toISOString().slice(0,10);NEW=n>ds[0]?n:ds[1]}
- H=d.map(h=>({...h,_t:nrm([h.title,h.calle,h.barrio,h.loc,h.anun,h.desc,h.zona,h.tipo].join(' '))}));
+ H=d.map(h=>({...h,_t:nrm([h.tit,h.title,h.calle,h.barrio,h.loc,h.anun,h.desc,h.zona,h.tipo,...Object.values(h.res||{})].join(' '))}));
  const pool=H.filter(h=>h.pool).length,pets=H.filter(h=>h.pet==='si').length,riv=H.filter(h=>h.zona==='Rivadavia').length;
   $('stats').innerHTML=[[H.length,'propiedades'],[riv,'en Rivadavia'],[H.length-riv,'en Capital oeste'],[pool,'con pileta']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
  try{const s=JSON.parse(localStorage.getItem('alq-sj-f2')||'null');if(s){s.z.forEach(v=>st.zona.add(v));s.t.forEach(v=>st.tipo.add(v));s.b.forEach(k=>st[k]=true);$('q').value=s.q||'';$('f-dorm').value=s.d||'2';$('f-max').value=s.m||'';$('f-sort').value=s.s||'price'}}catch(e){}
