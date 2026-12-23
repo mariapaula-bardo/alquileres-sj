@@ -6,137 +6,153 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alquileres">
-<meta name="theme-color" content="#0d3b66">
+<meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <title>Alquileres Rivadavia y Capital oeste</title>
 <meta name="claude:search" content="Listado curado de casas y departamentos en alquiler en Rivadavia y el oeste de Capital, San Juan, todos con dos o más dormitorios y baños. Se busca y se filtra por zona, tipo, precio, pileta, mascotas y amoblado; cada ficha muestra fotos, superficie, precio, teléfono, descripción y link al aviso original. Parecido a un buscador inmobiliario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10141a);--ink:light-dark(#13171d,#eef1f4);--mute:light-dark(#5b6470,#a3adb9);
---line:light-dark(#e3e6ea,#262d36);--card:light-dark(#ffffff,#171c23);
---sky:light-dark(#0d3b66,#0b2a48);--pool:light-dark(#1f78c2,#5cb8f2);--sun:#ffb300;--warn:light-dark(#9a4d00,#ffb35c);--pet:light-dark(#22824a,#5fd08c);--no:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#f7f4ef,#141311);--ink:light-dark(#1f1d1a,#ece8e1);--mute:light-dark(#7c756b,#9d968c);--soft:light-dark(#a39b90,#6f695f);
+--line:light-dark(#e6e0d6,#2a2824);--card:light-dark(#fffdf9,#1b1a17);--chip:light-dark(#fffdf9,#1b1a17);
+--acc:light-dark(#a4532f,#e0916b);--sage:light-dark(#566447,#aebb9c);--teal:light-dark(#3d6a6e,#8fbcc0);
+--warn:light-dark(#94661c,#d8b06a);--no:light-dark(#a23c2f,#e2917f);
+--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--sky);color:#fff}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800}
-header p{margin:0;max-width:64ch;color:#d6e4f2}
-.zone{margin-top:24px;display:grid;grid-template-columns:1.3fr 1fr 4px .9fr;border-radius:12px;overflow:hidden;font-size:14px;font-weight:600}
-.zone div{padding:12px 14px}
-.z1{background:var(--sun);color:#1b1300}.z2{background:#ffd666;color:#1b1300}.zl{background:#fff;padding:0!important}
-.z3{background:rgba(255,255,255,.08);color:#9fb6cc;text-decoration:line-through}
-.zcap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#b9cde0;margin-top:8px;flex-wrap:wrap}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
-.stats b{display:block;font-size:34px;line-height:1;color:var(--sun)}
-.stats span{font-size:14px;color:#d6e4f2}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
-@media(max-width:900px){.bar{position:static}}
-.chip{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{padding:clamp(36px,7vw,72px) 0 clamp(20px,3vw,28px)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1{font:400 clamp(30px,5vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0;max-width:18ch}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{margin:14px 0 0;max-width:58ch;color:var(--mute);font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:13px;color:var(--mute)}
+.stats b{font:500 15px var(--sans);color:var(--ink);margin-right:5px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
+.row{display:flex;gap:6px;align-items:center}
+.row.chips{overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px)}
+.row.chips::-webkit-scrollbar{display:none}
+@media(min-width:1000px){.row.chips{flex-wrap:wrap;overflow:visible}}
+.sep{flex:0 0 1px;height:18px;background:var(--line);margin:0 4px}
+#q{flex:1;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;padding:0 12px 0 34px;outline:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239d968c' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='m9.5 9.5 3 3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%}
+#q:focus{border-color:var(--soft)}
+.chip,select{flex:0 0 auto;appearance:none;-webkit-appearance:none;height:32px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 13px var(--sans);border-radius:999px;padding:0 12px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.chip:hover,select:hover{border-color:var(--soft)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
-select,input{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
-#q{flex:1 1 220px}
-.count{margin-left:auto;color:var(--mute);font-size:15px}
-#reset{background:transparent;border:0;color:var(--pool);font:inherit;font-weight:600;min-height:44px;cursor:pointer}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
-article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.ph{position:relative}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:#0b0f14;scrollbar-width:none}
+select{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%239d968c' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+#f-sort{height:36px;border-radius:10px;font-size:13px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#reset{flex:0 0 auto;background:none;border:0;color:var(--mute);font:500 13px var(--sans);cursor:pointer;padding:0 6px;height:32px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+#reset:hover{color:var(--ink)}
+.count{flex:0 0 auto;color:var(--mute);font-size:13px;white-space:nowrap;padding-left:4px}
+main{padding:28px 0 56px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px 24px}
+article{display:flex;flex-direction:column}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:light-dark(#ebe6de,#23211e)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.gal .nof{flex:0 0 100%;display:grid;place-items:center;color:#8a96a3;font-size:14px}
-.nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
-.nav.p{left:8px}.nav.n{right:8px}
-.tag{position:absolute;left:10px;top:10px;display:flex;gap:6px}
-.tag span{background:var(--sun);color:#1b1300;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
-.tag span.cap{background:#fff}.tag span.t{background:rgba(0,0,0,.6);color:#fff}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.price{font-size:28px;font-weight:800;line-height:1.1}
-.price small{font-size:14px;font-weight:500;color:var(--mute);display:block;margin-top:3px}
-h2{font-size:18px;margin:0;line-height:1.25}
-.addr{color:var(--mute);font-size:15px;margin:0}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}
-.facts div{padding:8px 4px;text-align:center;border-left:1px solid var(--line)}
-.facts div:first-child{border-left:0}
-.facts b{display:block;font-size:20px;line-height:1.1}
-.facts span{font-size:13px;color:var(--mute)}
-.flags{display:flex;flex-wrap:wrap;gap:6px}
-.f{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line)}
-.f.yes{border-color:var(--pool);color:var(--pool)}.f.pet{border-color:var(--pet);color:var(--pet)}.f.no{border-color:var(--no);color:var(--no)}
-.f.q{border-style:dashed;color:var(--mute)}
-.warn{font-size:14px;color:var(--warn);margin:0;font-weight:500}
-details.desc summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
-details.desc p{white-space:pre-line;font-size:14px;color:var(--mute);margin:0;max-height:340px;overflow:auto}
-.contact{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:15px}
-.contact b{display:block}
-.contact .m{color:var(--mute);font-size:14px}
-.tel{font-size:18px;font-weight:700;margin-top:4px}
-.tel a{color:inherit;text-decoration:none}
-.src{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.src a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:15px}
-.src a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.meta{font-size:13px;color:var(--mute)}
-.pc{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px}
-.also{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#f2f5f8,#1e252e);font-size:14px}
-.also div{margin-top:3px}.also a{color:var(--pool)}
-.empty{padding:40px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px;grid-column:1/-1}
-#more{display:block;margin:28px auto 0;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;font-size:15px}
-.notes h4{margin:0 0 4px;font-size:16px}
+.gal .nof{flex:0 0 100%;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#1f1d1a;font-size:17px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ph:hover .nav,.nav:focus-visible{opacity:1}
+@media(hover:none){.nav{display:none}}
+.nav.p{left:10px}.nav.n{right:10px}
+.tag{position:absolute;left:10px;top:10px;display:flex;gap:5px}
+.tag span{background:rgba(255,255,255,.9);color:#1f1d1a;font-size:11px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:6px}
+.tag .nu{background:var(--acc);color:#fff}
+.pc{position:absolute;right:10px;bottom:10px;background:rgba(20,19,17,.55);color:#fff;font-size:11px;font-weight:500;padding:2px 7px;border-radius:6px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.body{padding:14px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.loc{font-size:12px;color:var(--mute);margin:0;letter-spacing:.01em}
+h2{font:500 15px/1.35 var(--sans);margin:0}
+.specs{margin:0;color:var(--mute);font-size:13px}
+.price{font:400 22px/1.2 var(--serif);margin-top:2px}
+.price span{font:400 13px var(--sans);color:var(--mute)}
+.price small{display:block;font:400 12px var(--sans);color:var(--soft)}
+.flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.f{font-size:12px;padding:2px 8px;border-radius:6px;background:light-dark(#efeae2,#25231f);color:var(--mute)}
+.f.yes{background:light-dark(#e3eeee,#1e2a2b);color:var(--teal)}.f.pet{background:light-dark(#e8ecdf,#222820);color:var(--sage)}.f.no{background:light-dark(#f6e4df,#2d1f1c);color:var(--no)}
+.warn{font-size:12px;color:var(--warn);margin:0;padding-left:12px;position:relative}
+.warn::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:currentColor}
+details.desc{border-top:1px solid var(--line);margin-top:auto;padding-top:0}
+details.desc summary{cursor:pointer;font-size:13px;font-weight:500;padding:10px 0;list-style:none;display:flex;justify-content:space-between;color:var(--ink)}
+details.desc summary::-webkit-details-marker{display:none}
+details.desc summary::after{content:"+";color:var(--mute);font-weight:400;font-size:16px;line-height:1}
+details.desc[open] summary::after{content:"–"}
+details.desc p{white-space:pre-line;font-size:13px;color:var(--mute);margin:0 0 10px;max-height:300px;overflow:auto}
+.contact{border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.contact .who{font-weight:500}
+.contact .m{color:var(--mute);font-size:12px}
+.tels{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.tels a{color:var(--ink);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+.tels a:hover{color:var(--acc)}
+.src{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.src a{color:var(--acc);font-weight:500;text-decoration:none;font-size:13px}
+.src a:hover{text-decoration:underline;text-underline-offset:3px}
+.also{margin-top:10px;padding:9px 11px;border-radius:10px;background:light-dark(#f0ebe3,#201e1b);font-size:12px;color:var(--mute)}
+.also b{color:var(--ink);font-weight:500}
+.also div{margin-top:3px}.also a{color:var(--acc)}
+.meta{font-size:11px;color:var(--soft);margin-top:8px}
+.empty{padding:48px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+#more{display:block;margin:44px auto 0;height:40px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+#more:hover{background:var(--ink);color:var(--bg)}
+.notes{border-top:1px solid var(--line);padding:40px 0 20px}
+.notes .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;font-size:13px}
+.notes h4{margin:0 0 6px;font:500 13px var(--sans)}
 .notes p{margin:0;color:var(--mute)}
-footer{background:var(--sky);color:#d6e4f2;font-size:14px}
+footer{padding:20px 0 48px;color:var(--soft);font-size:12px}
 #load{color:var(--mute)}
-@media(max-width:600px){.zone{grid-template-columns:1fr 1fr 4px .8fr;font-size:13px}.count{width:100%;margin:0}}
 @media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
-.tag .nu{background:#2e7d32;color:#fff}
 </style>
 </head>
 <body>
-<header class="band">
+<header>
  <div class="wrap">
-  <h1 id="h1">Casas y deptos en alquiler en Rivadavia y el oeste de Capital</h1>
-  <p>Todas tienen 2 o más dormitorios y 2 o más baños. En Capital solo entra lo que queda de Paula Albarracín de Sarmiento hacia Rivadavia; lo que queda hacia el centro está descartado.</p>
-  <div class="zone" aria-label="Zona incluida">
-   <div class="z1">Rivadavia</div><div class="z2">Capital oeste</div><div class="zl" title="Paula Albarracín de Sarmiento"></div><div class="z3">Centro</div>
-  </div>
-  <div class="zcap"><span>← oeste, hacia la cordillera</span><span>línea blanca: calle Paula Albarracín de Sarmiento</span></div>
+  <p class="eyebrow">San Juan · actualizado <span class="m-act">21/12/2026</span></p>
+  <h1 id="h1">Casas y deptos en alquiler, <em>del lado oeste</em></h1>
+  <p class="lede">Rivadavia, y Capital desde Paula Albarracín de Sarmiento hacia la cordillera. Todas con 2 o más dormitorios y 2 o más baños.</p>
   <div class="stats" id="stats"></div>
  </div>
 </header>
 
 <div class="bar">
  <div class="wrap">
-  <input id="q" type="search" placeholder="Buscar: barrio, calle, inmobiliaria, quincho…" aria-label="Buscar">
-  <button class="chip" id="fz-riv" aria-pressed="false" data-k="zona" data-v="Rivadavia">Rivadavia</button>
-  <button class="chip" id="fz-cap" aria-pressed="false" data-k="zona" data-v="Capital oeste">Capital oeste</button>
-  <button class="chip" id="ft-casa" aria-pressed="false" data-k="tipo" data-v="Casa">Casas</button>
-  <button class="chip" id="ft-dto" aria-pressed="false" data-k="tipo" data-v="Depto">Deptos</button>
-  <button class="chip" id="f-pool" aria-pressed="false" data-k="pool">Con pileta</button>
-  <button class="chip" id="f-pet" aria-pressed="false" data-k="pet">Sin "no se aceptan mascotas"</button>
-  <button class="chip" id="f-amob" aria-pressed="false" data-k="amob">Amoblada</button>
-  <button class="chip" id="f-noamob" aria-pressed="false" data-k="noamob">Sin amoblar</button>
-  <button class="chip" id="f-duenio" aria-pressed="false" data-k="duenio">Dueño directo</button>
-  <button class="chip" id="f-price" aria-pressed="false" data-k="price">Con precio publicado</button>
-  <select id="f-dorm" aria-label="Dormitorios"><option value="2">2+ dorm.</option><option value="3">3+ dorm.</option><option value="4">4+ dorm.</option></select>
-  <select id="f-max" aria-label="Precio máximo">
-   <option value="">Cualquier precio</option><option value="800000">Hasta $800.000</option><option value="1000000">Hasta $1.000.000</option><option value="1300000">Hasta $1.300.000</option><option value="1600000">Hasta $1.600.000</option><option value="2000000">Hasta $2.000.000</option><option value="3000000">Hasta $3.000.000</option><option value="5000000">Hasta $5.000.000</option>
-  </select>
-  <select id="f-sort" aria-label="Ordenar">
-   <option value="price">Más baratas primero</option><option value="pricedesc">Más caras primero</option><option value="new">Actualizadas hace poco</option><option value="dorm">Más dormitorios</option><option value="m2">Más m² cubiertos</option>
-  </select>
-  <button id="reset">Limpiar filtros</button>
-  <span class="count" id="count" aria-live="polite"></span>
+  <div class="row">
+   <input id="q" type="search" placeholder="Buscar barrio, calle, inmobiliaria…" aria-label="Buscar">
+   <select id="f-sort" aria-label="Ordenar">
+    <option value="price">Más baratas</option><option value="pricedesc">Más caras</option><option value="new">Recientes</option><option value="dorm">Más dormitorios</option><option value="m2">Más m²</option>
+   </select>
+  </div>
+  <div class="row chips">
+   <button class="chip" id="fz-riv" aria-pressed="false" data-k="zona" data-v="Rivadavia">Rivadavia</button>
+   <button class="chip" id="fz-cap" aria-pressed="false" data-k="zona" data-v="Capital oeste">Capital oeste</button>
+   <span class="sep"></span>
+   <button class="chip" id="ft-casa" aria-pressed="false" data-k="tipo" data-v="Casa">Casas</button>
+   <button class="chip" id="ft-dto" aria-pressed="false" data-k="tipo" data-v="Depto">Deptos</button>
+   <span class="sep"></span>
+   <select id="f-dorm" aria-label="Dormitorios"><option value="2">2+ dorm.</option><option value="3">3+ dorm.</option><option value="4">4+ dorm.</option></select>
+   <select id="f-max" aria-label="Precio máximo">
+    <option value="">Precio</option><option value="800000">Hasta $800 mil</option><option value="1000000">Hasta $1 M</option><option value="1300000">Hasta $1,3 M</option><option value="1600000">Hasta $1,6 M</option><option value="2000000">Hasta $2 M</option><option value="3000000">Hasta $3 M</option><option value="5000000">Hasta $5 M</option>
+   </select>
+   <button class="chip" id="f-pool" aria-pressed="false" data-k="pool">Pileta</button>
+   <button class="chip" id="f-pet" aria-pressed="false" data-k="pet" title="Oculta las que dicen que no aceptan mascotas">Mascotas posibles</button>
+   <button class="chip" id="f-amob" aria-pressed="false" data-k="amob">Amoblada</button>
+   <button class="chip" id="f-noamob" aria-pressed="false" data-k="noamob">Sin amoblar</button>
+   <button class="chip" id="f-duenio" aria-pressed="false" data-k="duenio">Dueño directo</button>
+   <button class="chip" id="f-price" aria-pressed="false" data-k="price">Con precio</button>
+   <button id="reset">Limpiar</button>
+   <span class="count" id="count" aria-live="polite"></span>
+  </div>
  </div>
 </div>
 
-<main class="band" style="padding-top:24px">
+<main>
  <div class="wrap">
   <p id="load">Cargando avisos…</p>
   <div id="list"></div>
@@ -144,14 +160,14 @@ footer{background:var(--sky);color:#d6e4f2;font-size:14px}
  </div>
 </main>
 
-<section class="band" style="border-top:1px solid var(--line)">
- <div class="wrap notes">
-  <div><h4>De dónde salen</h4><p>Reviso todos los días los <span class="m-rev">1.331</span> avisos de alquiler de casas y departamentos de Rivadavia y Capital en Comprá en San Juan, y también Zonaprop y Argenprop. Quedaron los que tienen 2 o más dormitorios y 2 o más baños y están en la zona. No entran los avisos de alquiler por día o temporario, los que son de venta ni los duplicados. Mercado Libre no lo revisé porque prohíbe el acceso de agentes de IA.</p></div>
-  <div><h4>Cómo decidí la zona</h4><p>En Comprá en San Juan casi todos los avisos traen un pin en el mapa: lo comparé con el trazado de Paula Albarracín de Sarmiento en OpenStreetMap. Si el aviso no tenía pin, me guié por el barrio (Del Bono, Bancario, Jardín Municipal, Tulum, Cooperarq). El pin lo pone el anunciante y puede estar corrido. Las casas sin ubicación clara están marcadas "a confirmar".</p></div>
-  <div><h4>Teléfonos y mascotas</h4><p>El teléfono que se ve es el que el anunciante escribió en el aviso. El botón "Ver teléfono" del sitio está protegido con captcha y no lo usé: si falta el número, está en el aviso. Casi ningún aviso dice nada sobre mascotas. Los que dicen que no se aceptan están marcados en rojo, y el resto hay que preguntarlo.</p></div>
+<section class="notes">
+ <div class="wrap">
+  <div><h4>De dónde salen</h4><p>Todos los días reviso los <span class="m-rev">1.331</span> avisos de alquiler de casas y departamentos de Rivadavia y Capital en Comprá en San Juan; algunas fichas vienen de Zonaprop y Argenprop. Quedan los que tienen 2 o más dormitorios y baños y están en la zona. Afuera: alquiler temporario, venta y duplicados. Mercado Libre no se revisa porque prohíbe el acceso de agentes de IA.</p></div>
+  <div><h4>Cómo se decide la zona</h4><p>Se compara el pin del mapa de cada aviso con el trazado de Paula Albarracín de Sarmiento en OpenStreetMap. Sin pin, se usa el barrio (Del Bono, Bancario, Jardín Municipal, Tulum, Cooperarq). El pin lo pone el anunciante y puede estar corrido: las dudosas dicen "a confirmar".</p></div>
+  <div><h4>Teléfonos y mascotas</h4><p>El teléfono es el que el anunciante escribió en el aviso; el botón "Ver teléfono" del sitio tiene captcha y no se usa. Casi ningún aviso habla de mascotas: las que dicen que no, están marcadas; el resto hay que preguntarlo.</p></div>
  </div>
 </section>
-<footer class="band"><div class="wrap">Última actualización: <span class="m-act">21/12/2026</span>. Cada día se suman los avisos nuevos y se sacan los que se dieron de baja. Los precios en dólares se convierten a pesos con la cotización que usa Comprá en San Juan ($1.680). Los avisos pueden cambiar o darse de baja.</div></footer>
+<footer><div class="wrap">Última actualización <span class="m-act">21/12/2026</span> · Precios en dólares convertidos a $1.680, la cotización de Comprá en San Juan · Los avisos pueden cambiar o darse de baja.</div></footer>
 
 <script>
 {
@@ -161,29 +177,32 @@ const fmt=h=>!h.price?'Consultar precio':(h.cur==='USD'?'USD ':'$ ')+Math.round(
 const st={zona:new Set(),tipo:new Set(),pool:false,pet:false,amob:false,noamob:false,duenio:false,price:false};
 let H=[],shown=40,cur=[];
 const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const tl=t=>{const d=t.replace(/\D/g,'');return d.length>=10?'tel:+549'+d.slice(-10):d.length===7?'tel:+54264'+d:'tel:'+d};
 const card=h=>{
  const g=h.fotos.length?h.fotos.map((f,i)=>`<img src="${esc(f)}" alt="Foto ${i+1}: ${esc(h.title)}" loading="lazy" decoding="async">`).join(''):'<div class="nof">Sin fotos</div>';
- const pool=h.pool?'<span class="f yes">Pileta</span>':'';
- const pet=h.pet==='si'?'<span class="f pet">Acepta mascotas</span>':h.pet==='no'?'<span class="f no">No acepta mascotas</span>':'<span class="f q">Mascotas: no lo dice</span>';
- const am=h.amob==='si'?'Amoblada':h.amob==='semi'?'Semi amoblada':'Sin amoblar';
- const addr=[h.calle,h.barrio&&('Bº '+h.barrio),!['Rivadavia','Capital','Capital oeste (pin del mapa)'].includes(h.loc)&&!/confirmar/.test(h.warn.join())&&h.loc].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');
+ const pet=h.pet==='si'?'<span class="f pet">Acepta mascotas</span>':h.pet==='no'?'<span class="f no">No acepta mascotas</span>':'';
+ const am=h.amob==='si'?'Amoblada':h.amob==='semi'?'Semi amoblada':'';
+ const addr=[h.calle,h.barrio&&('Bº '+h.barrio),!['Rivadavia','Capital','Capital oeste (pin del mapa)','Capital oeste (por el barrio)'].includes(h.loc)&&!/confirmar/.test(h.warn.join())&&h.loc].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');
+ const specs=[h.dorm&&h.dorm+' dorm.',h.bano&&h.bano+' baños',h.m2c&&h.m2c+' m² cub.',h.m2t&&h.m2t+' m² terreno'].filter(Boolean).join(' · ');
+ const ars=h.cur==='USD'&&h.ars?'<small>≈ $ '+Math.round(h.ars).toLocaleString('es-AR')+'</small>':'';
  return `<article>
  <div class="ph"><div class="gal" tabindex="0" aria-label="Fotos">${g}</div>
  ${h.fotos.length>1?`<button class="nav p" aria-label="Foto anterior">‹</button><button class="nav n" aria-label="Foto siguiente">›</button><span class="pc">1 / ${h.fotos.length}</span>`:''}
- <div class="tag"><span class="${h.zona==='Capital oeste'?'cap':''}">${esc(h.zona)}</span><span class="t">${esc(h.tipo)}</span>${h.alta&&h.alta>=NEW?'<span class="nu">Nueva</span>':''}</div></div>
+ <div class="tag"><span>${esc(h.tipo)}</span>${h.alta&&h.alta>=NEW?'<span class="nu">Nueva</span>':''}</div></div>
  <div class="body">
-  <div class="price">${fmt(h)}<small>${h.cur==='USD'&&h.ars?'≈ $ '+Math.round(h.ars).toLocaleString('es-AR')+' por mes':'por mes'}</small></div>
-  <h2>${esc(h.title)}</h2>${addr?`<p class="addr">${esc(addr)}</p>`:''}
-  <div class="facts"><div><b>${h.dorm||'–'}</b><span>dorm.</span></div><div><b>${h.bano||'–'}</b><span>baños</span></div><div><b>${h.m2c||'–'}</b><span>m² cub.</span></div><div><b>${h.m2t||'–'}</b><span>m² terreno</span></div></div>
-  <div class="flags">${pool}${pet}<span class="f">${am}</span>${h.coch?`<span class="f">${h.coch} cochera${h.coch>1?'s':''}</span>`:''}</div>
+  <p class="loc">${esc(h.zona)}${addr?' · '+esc(addr):''}</p>
+  <h2>${esc(h.title)}</h2>
+  ${specs?`<p class="specs">${esc(specs)}</p>`:''}
+  <div class="price">${fmt(h)}${h.price?' <span>/ mes</span>':''}${ars}</div>
+  <div class="flags">${h.pool?'<span class="f yes">Pileta</span>':''}${pet}${am?`<span class="f">${am}</span>`:''}${h.coch?`<span class="f">${h.coch} cochera${h.coch>1?'s':''}</span>`:''}</div>
   ${h.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
-  <details class="desc"><summary>Descripción completa del aviso</summary><p>${esc(h.desc)}</p></details>
-  <div class="contact"><b>${esc(h.anun||'Anunciante sin nombre')}</b>
+  <details class="desc"><summary>Descripción</summary><p>${esc(h.desc)}</p></details>
+  <div class="contact"><div class="who">${esc(h.anun||'Anunciante sin nombre')}</div>
    ${h.lic?`<div class="m">${esc(h.lic)}</div>`:''}
-   ${h.tel.length?h.tel.map(t=>`<div class="tel">${esc(t)}</div>`).join(''):'<div class="m">Teléfono: en el aviso (botón "Ver teléfono")</div>'}
-   <div class="src"><a href="${esc(h.url)}" target="_blank" rel="noopener">Ver en ${esc(h.src)}</a>${h.url2?`<a class="alt" href="${esc(h.url2)}" target="_blank" rel="noopener">Ver en Zonaprop</a>`:''}</div>
-   ${h.also.length?`<div class="also"><b>También la publican</b>${h.also.map(a=>`<div>${esc(a.anun||'Sin nombre')} · ${esc(a.price)}${a.tel.length?' · '+esc(a.tel.join(', ')):''} · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.src)}</a></div>`).join('')}</div>`:''}
-   ${h.act?`<div class="meta" style="margin-top:8px">Publicado ${esc(h.pub.split('-').reverse().join('/'))} · actualizado ${esc(h.act.split('-').reverse().join('/'))} · ${h.visitas} visitas</div>`:''}
+   ${h.tel.length?`<div class="tels">${h.tel.map(t=>`<a href="${esc(tl(t))}">${esc(t)}</a>`).join('')}</div>`:'<div class="m">Teléfono en el aviso</div>'}
+   <div class="src"><a href="${esc(h.url)}" target="_blank" rel="noopener">Ver en ${esc(h.src)} ↗</a>${h.url2?`<a href="${esc(h.url2)}" target="_blank" rel="noopener">Zonaprop ↗</a>`:''}</div>
+   ${h.also.length?`<div class="also"><b>También la publican</b>${h.also.map(a=>`<div>${esc(a.anun||'Sin nombre')} · ${esc(a.price)}${a.tel.length?' · '+esc(a.tel.join(', ')):''} · <a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a></div>`).join('')}</div>`:''}
+   ${h.act?`<div class="meta">Actualizado ${esc(h.act.split('-').reverse().join('/'))} · ${h.visitas} visitas</div>`:''}
   </div>
  </div></article>`};
 function filt(){
@@ -195,7 +214,7 @@ function filt(){
 function draw(reset){
  if(reset)shown=40;cur=filt();
  $('list').innerHTML=cur.length?cur.slice(0,shown).map(card).join(''):'<div class="empty">Ninguna propiedad cumple esa combinación de filtros.</div>';
- $('count').textContent=cur.length+' de '+H.length;
+ $('count').textContent=cur.length===H.length?H.length+' resultados':cur.length+' de '+H.length;
  $('more').hidden=cur.length<=shown;$('more').textContent='Mostrar '+Math.min(40,cur.length-shown)+' más';
 }
 function save(){try{localStorage.setItem('alq-sj-f2',JSON.stringify({z:[...st.zona],t:[...st.tipo],b:['pool','pet','amob','noamob','duenio','price'].filter(k=>st[k]),q:$('q').value,d:$('f-dorm').value,m:$('f-max').value,s:$('f-sort').value}))}catch(e){}}
@@ -219,8 +238,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
  const ds=[...new Set(d.map(h=>h.alta).filter(Boolean))].sort();if(ds.length>1){const t=new Date(ds[ds.length-1]);t.setDate(t.getDate()-3);const n=t.toISOString().slice(0,10);NEW=n>ds[0]?n:ds[1]}
  H=d.map(h=>({...h,_t:nrm([h.title,h.calle,h.barrio,h.loc,h.anun,h.desc,h.zona,h.tipo].join(' '))}));
  const pool=H.filter(h=>h.pool).length,pets=H.filter(h=>h.pet==='si').length,riv=H.filter(h=>h.zona==='Rivadavia').length;
- $('h1').textContent=H.length+' casas y deptos en alquiler en Rivadavia y el oeste de Capital';
- $('stats').innerHTML=[[riv,'en Rivadavia'],[H.length-riv,'en Capital oeste'],[pool,'con pileta'],[pets,'aceptan mascotas por escrito']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+  $('stats').innerHTML=[[H.length,'propiedades'],[riv,'en Rivadavia'],[H.length-riv,'en Capital oeste'],[pool,'con pileta']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
  try{const s=JSON.parse(localStorage.getItem('alq-sj-f2')||'null');if(s){s.z.forEach(v=>st.zona.add(v));s.t.forEach(v=>st.tipo.add(v));s.b.forEach(k=>st[k]=true);$('q').value=s.q||'';$('f-dorm').value=s.d||'2';$('f-max').value=s.m||'';$('f-sort').value=s.s||'price'}}catch(e){}
  sync();$('load').remove();draw(true);
 }).catch(()=>{$('load').textContent='No se pudieron cargar los avisos. Recargá la página.'});
